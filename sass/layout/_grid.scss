@@ -1,0 +1,74 @@
+.row {
+  // for px
+  // width: 1140px;
+
+  // for rem
+  // width:140rem;
+
+  // for all diver like, phone laptop etc
+  max-width: $grid-width;
+  // background-color: #eee;
+  margin: 0 auto;
+  margin-bottom: $gutter-or-gap-down-vertical;
+
+  &:not(:last-child) {
+    margin-bottom: $gutter-or-gap-down-vertical;
+
+    @include respond(tab-port) {
+      margin-bottom: $gutter-vertical-small;
+    }
+  }
+
+  @include respond(tab-port) {
+    max-width: 50rem;
+    padding: 0 3rem;
+  }
+
+  @include clearfix;
+
+  [class^="col-"] {
+    // background-color: orangered;
+    float: left;
+
+    &:not(:last-child) {
+      margin-right: $gutter-or-gap-right-horizontal;
+
+      @include respond(tab-port) {
+        margin-right: 0;
+        margin-bottom: $gutter-vertical-small;
+      }
+    }
+
+    @include respond(tab-port) {
+      width: 100% !important;
+    }
+  }
+
+  .col-1-of-2 {
+    width: calc((100% - #{$gutter-or-gap-right-horizontal}) / 2);
+  }
+
+  .col-1-of-3 {
+    width: calc((100% - 2 * #{$gutter-or-gap-right-horizontal}) / 3);
+  }
+
+  .col-2-of-3 {
+    width: calc(
+      2 * ((100% - 2 * #{$gutter-or-gap-right-horizontal}) / 3) + #{$gutter-or-gap-right-horizontal}
+    );
+  }
+
+  .col-1-of-4 {
+    width: calc((100% - 3 * #{$gutter-or-gap-right-horizontal}) / 4);
+  }
+  .col-2-of-4 {
+    width: calc(
+      2 * ((100% - 3 * #{$gutter-or-gap-right-horizontal}) / 4) + #{$gutter-or-gap-right-horizontal}
+    );
+  }
+  .col-3-of-4 {
+    width: calc(
+      3 * ((100% - 3 * #{$gutter-or-gap-right-horizontal}) / 4) + 2 * #{$gutter-or-gap-right-horizontal}
+    );
+  }
+}
